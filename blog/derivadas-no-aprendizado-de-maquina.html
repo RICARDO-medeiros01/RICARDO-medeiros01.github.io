@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resenha: o papel das derivadas no aprendizado de máquina | Blog do CarecaDev</title>
+  <meta name="description" content="Resenha do trabalho acadêmico sobre como as derivadas e o gradiente descendente fazem os modelos de machine learning aprenderem.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <!--
+    POST DO BLOG (texto fixo nesta página).
+    O card que leva até aqui fica na lista "artigos" de assets/js/data.js.
+  -->
+
+  <header class="header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a href="../index.html" class="logo"><span class="logo__prompt">$</span><span id="logo-nome">ricardo</span></a>
+
+      <button class="nav__toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="menu">
+        <li><a href="../index.html#sobre">Sobre</a></li>
+        <li><a href="../index.html#projetos">Projetos</a></li>
+        <li><a href="../index.html#stacks">Stacks</a></li>
+        <li><a href="../index.html#experiencia">Experiência</a></li>
+        <li><a href="../index.html#contato">Contato</a></li>
+        <li><a href="../blog.html" class="nav__blog" aria-current="page">Blog</a></li>
+        <li>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+            <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="blog-topo">
+      <div class="container post__cabecalho">
+        <a href="../blog.html" class="post__voltar">← Voltar ao blog</a>
+        <p class="hero__terminal"><span class="accent">$</span> cat resenha.md</p>
+        <h1 class="post__titulo">O papel das derivadas no aprendizado de máquina</h1>
+        <p class="post__meta">Resenha · nov/2026 · por Ricardo Medeiros · 6 min de leitura</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <article class="container post">
+        <aside class="post__ficha">
+          <p><strong>Obra resenhada:</strong> <em>Papel das Derivadas na Otimização de Algoritmos: Uma Análise do Gradiente Descendente no Aprendizado de Máquina</em>.</p>
+          <p><strong>Autores:</strong> Matheus de Oliveira, Ricardo Felipe Rabello de Souza, Rian Oliveira Moreira, Karolaine Teixeira F. Barbosa, Thalles José da Silva Viana e Ricardo dos Santos Medeiros.</p>
+          <p><strong>Tipo:</strong> trabalho acadêmico em grupo, curso de Engenharia de Software.</p>
+        </aside>
+
+        <p class="post__abertura">Quando a gente ouve que um modelo de inteligência artificial "aprendeu", é fácil imaginar algo misterioso. O trabalho que escrevi com meu grupo mostra que, por baixo dos panos, existe uma ideia de Cálculo I: a derivada. Nesta resenha, conto o que o texto apresenta, o que ele faz bem e onde ainda pode avançar.</p>
+
+        <h2>Do que o trabalho trata</h2>
+        <p>A pergunta central é simples: como um algoritmo de machine learning sabe para que lado ajustar seus parâmetros? A resposta do texto é o <strong>gradiente descendente</strong>, um método que usa derivadas para encontrar o ponto em que o erro do modelo é o menor possível.</p>
+        <p>Para chegar lá, o trabalho segue uma trilha didática: começa pelo conceito de <strong>limite</strong>, passa pela <strong>derivada</strong> e suas regras, mostra aplicações do Cálculo na computação e, por fim, analisa o treinamento de modelos.</p>
+
+        <h2>A base: limite e derivada</h2>
+        <p>A fundamentação teórica é o ponto mais sólido do texto. Com apoio de autores clássicos como Stewart, Guidorizzi e Elon Lages Lima, o grupo apresenta a definição épsilon-delta de limite, a continuidade e a derivada como taxa de variação instantânea, ou seja, a inclinação da reta tangente a uma curva.</p>
+        <p>Um detalhe que achei bem escolhido é o exemplo de <code>f(x) = |x|</code>: a função é contínua em zero, mas não tem derivada nesse ponto. Ele deixa claro que toda função derivável é contínua, mas não o contrário, e essa sutileza volta mais tarde, quando o texto fala de funções de ativação como a ReLU.</p>
+
+        <h2>Onde o Cálculo encontra o código</h2>
+        <p>A seção de aplicações mostra que a derivada está espalhada pela computação:</p>
+        <ul class="post__lista">
+          <li><strong>Métodos numéricos:</strong> o computador estima derivadas por diferenças finitas e encontra raízes com o método de Newton-Raphson.</li>
+          <li><strong>Análise de algoritmos:</strong> a notação O-grande é, no fundo, uma ideia de limite quando a entrada cresce sem parar.</li>
+          <li><strong>Computação gráfica e controle:</strong> derivadas calculam como a luz bate numa superfície 3D e ajudam controladores PID a corrigir robôs e drones antes que o erro aumente.</li>
+        </ul>
+
+        <h2>O coração do texto: o gradiente descendente</h2>
+        <p>O modelo mede o quanto erra com uma <strong>função de custo</strong>. O gradiente, que é o conjunto das derivadas parciais dessa função, aponta para onde o erro cresce mais rápido. O algoritmo dá um passo no sentido contrário, e repete isso milhares de vezes:</p>
+        <p class="post__formula" aria-label="theta recebe theta menos eta vezes o gradiente de J de theta">θ ← θ − η · ∇J(θ)</p>
+        <p>Aqui, <code>θ</code> são os parâmetros do modelo e <code>η</code> é a <strong>taxa de aprendizado</strong>, o tamanho do passo. O trabalho explica bem o dilema dessa escolha: com um passo grande demais, o algoritmo pula por cima do mínimo e oscila; com um passo pequeno demais, ele chega, mas demora e gasta muito processamento.</p>
+        <p>Nas redes neurais, entra a <strong>regra da cadeia</strong>. É ela que permite ao algoritmo de backpropagation levar o erro da saída da rede de volta até as primeiras camadas, ajustando cada peso:</p>
+        <p class="post__formula" aria-label="derivada de J em relação a w i igual ao produto das derivadas em cadeia">∂J/∂wᵢ = ∂J/∂a · ∂a/∂z · ∂z/∂wᵢ</p>
+
+        <h2>Limites e futuro</h2>
+        <p>Um mérito do trabalho é não vender a técnica como perfeita. Ele discute os mínimos locais e os pontos de sela, a escolha da taxa de aprendizado feita muitas vezes "na tentativa", os gradientes que somem ou explodem em redes muito profundas e o custo de treinar modelos gigantes como os LLMs, que exigem GPUs e TPUs. Também aponta caminhos futuros, como diferenciação automática, aprendizado por reforço, modelos generativos e até algoritmos quânticos.</p>
+
+        <h2>Minha avaliação</h2>
+        <p>O ponto forte do trabalho é a <strong>ponte entre a sala de aula e a prática</strong>. Ele mostra que derivada não é só conta de prova: é exatamente o que faz um sistema de recomendação ou um reconhecedor de imagens melhorar a cada rodada de treino. A progressão de limite → derivada → gradiente funciona bem para quem está começando, e as referências são sólidas.</p>
+        <p>Como ponto a melhorar, a seção de resultados descreve o comportamento típico do gradiente descendente com base na literatura, mas não traz um experimento próprio. Um passo natural seria implementar o algoritmo num caso simples, como uma regressão linear em Python, e mostrar em gráfico o erro caindo a cada iteração e o efeito de mudar a taxa de aprendizado. Isso transformaria a análise teórica em evidência concreta.</p>
+        <p>Para estudantes de Engenharia de Software que olham para o Cálculo I e se perguntam "onde vou usar isso?", o trabalho é uma ótima resposta: <strong>sempre que uma IA aprende alguma coisa, existe uma derivada trabalhando nos bastidores.</strong></p>
+
+        <h2>Referências principais</h2>
+        <ul class="post__referencias">
+          <li>GÉRON, Aurélien. <em>Mãos à Obra: Aprendizado de Máquina com Scikit-Learn, Keras &amp; TensorFlow</em>. 2. ed. Rio de Janeiro: Alta Books, 2019.</li>
+          <li>GUIDORIZZI, Hamilton Luiz. <em>Um curso de cálculo</em>. 5. ed. Rio de Janeiro: LTC, 2001. v. 1.</li>
+          <li>IZBICKI, Rafael; SANTOS, Tiago Mendonça dos. <em>Aprendizado de máquina: uma abordagem estatística</em>. São Carlos: Rafael Izbicki, 2020.</li>
+          <li>LIMA, Elon Lages. <em>Curso de análise</em>. 14. ed. Rio de Janeiro: IMPA, 2013. v. 1.</li>
+          <li>STEWART, James. <em>Cálculo</em>. 8. ed. São Paulo: Cengage Learning, 2016. v. 1.</li>
+        </ul>
+
+        <a href="../blog.html" class="btn btn--primary post__fim">← Voltar ao blog</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><span id="footer-nome"></span> © <span id="ano-atual"></span></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

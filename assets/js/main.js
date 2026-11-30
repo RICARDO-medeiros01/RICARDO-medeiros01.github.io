@@ -168,16 +168,25 @@
     }
 
     $("lista-artigos").innerHTML = artigos
-      .map(
-        (a) => `
+      .map((a) => {
+        const tipo = a.tipo || "Artigo";
+        // Página do próprio site abre na mesma aba; PDF ou site externo abre em aba nova
+        const externo = /^https?:|\.pdf$/i.test(a.arquivo || "");
+        const botao = !a.arquivo
+          ? ""
+          : externo
+            ? linkExterno(a.arquivo, `Ler ${tipo.toLowerCase()} ↗`, "btn btn--primary artigo__botao")
+            : `<a href="${esc(a.arquivo)}" class="btn btn--primary artigo__botao">Ler ${esc(tipo.toLowerCase())} →</a>`;
+
+        return `
         <article class="card artigo reveal">
-          <span class="artigo__data">${esc(a.data)}</span>
+          <span class="artigo__data">${esc(tipo)} · ${esc(a.data)}</span>
           <h2>${esc(a.titulo)}</h2>
           <p>${esc(a.resumo)}</p>
           ${a.palavrasChave?.length ? `<ul class="tags tags--small">${a.palavrasChave.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-          ${a.arquivo ? linkExterno(a.arquivo, "Ler artigo ↗", "btn btn--primary artigo__botao") : ""}
-        </article>`
-      )
+          ${botao}
+        </article>`;
+      })
       .join("");
   }
 

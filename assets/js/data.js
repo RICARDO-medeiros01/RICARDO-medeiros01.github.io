@@ -130,8 +130,9 @@ const PORTFOLIO = {
   ],
 
   // Artigos do Blog (blog.html). O mais novo fica no TOPO da lista.
-  // Salve o PDF em assets/artigos/ e coloque o caminho em "arquivo"
-  // (ou cole um link externo, ex.: Google Drive, Medium, repositório da faculdade).
+  // "arquivo" pode ser: uma página do próprio site (ex.: "blog/meu-post.html"),
+  // um PDF em assets/artigos/ ou um link externo (Google Drive, Medium...).
+  // "tipo" é opcional (ex.: "Resenha", "Artigo") e aparece no selo e no botão.
   // Exemplo (copie o bloco, tire as barras // e preencha):
   // {
   //   titulo: "Virtualização e containers na infraestrutura moderna",
@@ -140,7 +141,17 @@ const PORTFOLIO = {
   //   palavrasChave: ["Infraestrutura", "Docker", "Virtualização"],
   //   arquivo: "assets/artigos/virtualizacao-e-containers.pdf",
   // },
-  artigos: [],
+  artigos: [
+    {
+      tipo: "Resenha",
+      titulo: "O papel das derivadas no aprendizado de máquina",
+      data: "nov/2026",
+      resumo:
+        "Resenha do trabalho em grupo que mostra como o Cálculo I sustenta a inteligência artificial: limite, derivada, gradiente descendente e a regra da cadeia no backpropagation.",
+      palavrasChave: ["Cálculo", "Machine Learning", "Gradiente descendente", "IA"],
+      arquivo: "blog/derivadas-no-aprendizado-de-maquina.html",
+    },
+  ],
 
   formacao: [
     { curso: "Engenharia de Software", instituicao: "UBM — presencial", status: "previsão 2028" },
