@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon: o "$" do logo (quadrado preto, cifrão verde terminal) -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b0b0b"/>
+  <text x="32" y="47" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="44" font-weight="700" fill="#3ddc84">$</text>
+</svg>
