@@ -34,7 +34,7 @@
 
   function renderInicio() {
     const p = dados.pessoal;
-    document.title = `${p.nome} | ${p.cargo}`;
+    document.title = p.nome;
     $("logo-nome").textContent = p.nome.split(" ")[0].toLowerCase();
     $("hero-nome").textContent = p.nome;
     $("hero-cargo").textContent = p.cargo;
