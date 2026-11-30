@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ricardo Medeiros | Infraestrutura, Cloud & Desenvolvimento</title>
+  <meta name="description" content="Portfólio de Ricardo Medeiros: infraestrutura, cloud, redes e desenvolvimento web. Barra Mansa – RJ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Tela de "boot" (some sozinha pelo CSS; o JS só atualiza a porcentagem) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__icone">&gt;_</div>
+    <p class="loader__texto"><span>$ iniciando portfolio</span><span id="loader-pct">0%</span></p>
+  </div>
+
+  <!--
+    ESTRUTURA DO SITE
+    O HTML só define as seções. Os textos vêm de assets/js/data.js
+    e são inseridos por assets/js/main.js nos elementos com id="...".
+  -->
+
+  <header class="header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a href="#inicio" class="logo"><span class="logo__prompt">$</span><span id="logo-nome">ricardo</span></a>
+
+      <button class="nav__toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="menu">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#stacks">Stacks</a></li>
+        <li><a href="#experiencia">Experiência</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="blog.html" class="nav__blog">Blog</a></li>
+        <li>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+            <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INÍCIO -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="hero__terminal"><span class="accent">$</span> whoami</p>
+          <h1 class="hero__title">Olá, eu sou <span class="accent" id="hero-nome"></span></h1>
+          <p class="hero__role" id="hero-cargo"></p>
+          <p class="hero__lead" id="hero-chamada"></p>
+          <div class="hero__actions" id="hero-acoes"></div>
+          <p class="hero__local" id="hero-local"></p>
+        </div>
+        <div class="hero__visual" id="hero-visual">
+          <div class="hero__avatar" id="hero-avatar" aria-hidden="true"></div>
+          <!-- Adesivos decorativos que flutuam em volta da foto -->
+          <span class="sticker sticker--terminal" data-profundidade="18" aria-hidden="true">&gt;_</span>
+          <span class="sticker sticker--codigo" data-profundidade="-14" aria-hidden="true">&lt;/&gt;</span>
+          <span class="sticker sticker--nuvem" data-profundidade="10" aria-hidden="true">*-*</span>
+          <span class="sticker sticker--chaves" data-profundidade="-20" aria-hidden="true">{ }</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa rolando com as tecnologias (preenchida pelo main.js) -->
+    <div class="faixa" aria-hidden="true"><div class="faixa__trilho" id="faixa"></div></div>
+
+    <!-- SOBRE -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <h2 class="section__title"><span class="section__num">01.</span> Sobre mim</h2>
+        <div class="about">
+          <div class="about__text" id="sobre-texto"></div>
+          <ul class="about__stats" id="sobre-destaques"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="section section--alt" id="projetos">
+      <div class="container">
+        <h2 class="section__title"><span class="section__num">02.</span> Projetos</h2>
+        <div class="projects" id="lista-projetos"></div>
+
+        <h3 class="subsection__title">Projetos em desenvolvimento</h3>
+        <div class="projects projects--dev" id="lista-em-desenvolvimento"></div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="section" id="stacks">
+      <div class="container">
+        <h2 class="section__title"><span class="section__num">03.</span> Stacks</h2>
+        <div class="skills" id="lista-habilidades"></div>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA E FORMAÇÃO -->
+    <section class="section section--alt" id="experiencia">
+      <div class="container">
+        <h2 class="section__title"><span class="section__num">04.</span> Experiência</h2>
+        <ol class="timeline" id="lista-experiencias"></ol>
+
+        <h3 class="subsection__title">Formação</h3>
+        <ul class="education" id="lista-formacao"></ul>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section" id="contato">
+      <div class="container contact">
+        <h2 class="section__title section__title--center"><span class="section__num">05.</span> Vamos conversar?</h2>
+        <p class="contact__text">Estou aberto a oportunidades e projetos em infraestrutura, cloud e desenvolvimento. Me chame por qualquer um dos canais abaixo.</p>
+        <ul class="contact__links" id="lista-contato"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><span id="footer-nome"></span> © <span id="ano-atual"></span></p>
+    </div>
+  </footer>
+
+  <!-- A ordem importa: primeiro os dados, depois o código que os usa -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

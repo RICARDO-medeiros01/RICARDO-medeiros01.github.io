@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog do CarecaDev | Ricardo Medeiros</title>
+  <meta name="description" content="Artigos acadêmicos de Ricardo Medeiros sobre infraestrutura, cloud, redes e desenvolvimento.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!--
+    PÁGINA DO BLOG
+    Os artigos vêm da lista "artigos" em assets/js/data.js
+    e são montados por assets/js/main.js dentro de id="lista-artigos".
+  -->
+
+  <header class="header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a href="index.html" class="logo"><span class="logo__prompt">$</span><span id="logo-nome">ricardo</span></a>
+
+      <button class="nav__toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="menu">
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#projetos">Projetos</a></li>
+        <li><a href="index.html#stacks">Stacks</a></li>
+        <li><a href="index.html#experiencia">Experiência</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+        <li><a href="blog.html" class="nav__blog" aria-current="page">Blog</a></li>
+        <li>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+            <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="blog-topo">
+      <div class="container">
+        <p class="hero__terminal"><span class="accent">$</span> ls artigos/</p>
+        <h1 class="hero__title">Blog do <span class="accent">CarecaDev</span></h1>
+        <p class="hero__lead">Artigos e trabalhos que venho produzindo na faculdade sobre infraestrutura, cloud, redes e desenvolvimento.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="artigos" id="lista-artigos"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><span id="footer-nome"></span> © <span id="ano-atual"></span></p>
+    </div>
+  </footer>
+
+  <!-- A ordem importa: primeiro os dados, depois o código que os usa -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
