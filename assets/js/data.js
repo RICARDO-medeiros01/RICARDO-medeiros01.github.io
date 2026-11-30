@@ -144,6 +144,15 @@ const PORTFOLIO = {
   artigos: [
     {
       tipo: "Resenha",
+      titulo: "Integrais na simulação computacional de fenômenos",
+      data: "nov/2026",
+      resumo:
+        "Resenha do resumo expandido que mostra como integrais e o método de Euler fazem a física dos jogos funcionar em tempo real, e o eterno dilema entre precisão e desempenho.",
+      palavrasChave: ["Cálculo II", "Integração numérica", "Método de Euler", "Jogos digitais"],
+      arquivo: "blog/integrais-na-simulacao-computacional.html",
+    },
+    {
+      tipo: "Resenha",
       titulo: "O papel das derivadas no aprendizado de máquina",
       data: "nov/2026",
       resumo:

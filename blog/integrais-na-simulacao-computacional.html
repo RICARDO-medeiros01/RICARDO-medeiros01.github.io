@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resenha: integrais na simulação computacional de fenômenos | Blog do CarecaDev</title>
+  <meta name="description" content="Resenha do resumo expandido sobre como integrais e o método de Euler fazem a física dos jogos digitais funcionar em tempo real.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <!--
+    POST DO BLOG (texto fixo nesta página).
+    O card que leva até aqui fica na lista "artigos" de assets/js/data.js.
+  -->
+
+  <header class="header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a href="../index.html" class="logo"><span class="logo__prompt">$</span><span id="logo-nome">ricardo</span></a>
+
+      <button class="nav__toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="menu">
+        <li><a href="../index.html#sobre">Sobre</a></li>
+        <li><a href="../index.html#projetos">Projetos</a></li>
+        <li><a href="../index.html#stacks">Stacks</a></li>
+        <li><a href="../index.html#experiencia">Experiência</a></li>
+        <li><a href="../index.html#contato">Contato</a></li>
+        <li><a href="../blog.html" class="nav__blog" aria-current="page">Blog</a></li>
+        <li>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+            <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="blog-topo">
+      <div class="container post__cabecalho">
+        <a href="../blog.html" class="post__voltar">← Voltar ao blog</a>
+        <p class="hero__terminal"><span class="accent">$</span> cat resenha.md</p>
+        <h1 class="post__titulo">Integrais na simulação computacional de fenômenos</h1>
+        <p class="post__meta">Resenha · nov/2026 · por Ricardo Medeiros · 5 min de leitura</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <article class="container post">
+        <aside class="post__ficha">
+          <p><strong>Obra resenhada:</strong> <em>Integrais na simulação computacional de fenômenos</em> (resumo expandido).</p>
+          <p><strong>Autores:</strong> Ricardo Felipe Rabello de Souza, Matheus de Oliveira, Rian Oliveira Moreira, Karolaine Teixeira F. Barbosa, Thalles José da Silva Viana e Ricardo dos Santos Medeiros.</p>
+          <p><strong>Tipo:</strong> projeto de pesquisa, curso de Engenharia de Software, Centro Universitário de Barra Mansa, 2026.</p>
+        </aside>
+
+        <p class="post__abertura">Quando um personagem pula num jogo e cai de volta no chão de um jeito que "parece certo", tem Cálculo II trabalhando a cada quadro. Este resumo expandido, que escrevi com meu grupo, mostra como a integral sai do caderno e vira poucas linhas de código dentro de um motor de física.</p>
+
+        <h2>Do que o trabalho trata</h2>
+        <p>Os jogos digitais querem imitar o mundo real: objetos que caem, saltam, colidem e seguem trajetórias. Na física, esses movimentos são descritos por grandezas que mudam <strong>continuamente</strong> no tempo. O problema é que o computador não trabalha com o contínuo: ele processa a simulação em <strong>pequenos saltos de tempo</strong>, um por quadro.</p>
+        <p>A proposta do trabalho é mostrar como a <strong>integração numérica</strong> faz essa ponte, com foco no método mais usado nos motores de física (physics engines): o <strong>método de Euler</strong>.</p>
+
+        <h2>Do contínuo ao discreto</h2>
+        <p>O ponto de partida são as relações clássicas da mecânica: a velocidade é a taxa de variação da posição, e a aceleração é a taxa de variação da velocidade, que pela segunda lei de Newton vem da força aplicada:</p>
+        <p class="post__formula" aria-label="v igual a dr sobre dt; a igual a dv sobre dt igual a F sobre m">v = dr/dt &nbsp;·&nbsp; a = dv/dt = F/m</p>
+        <p>Para descobrir onde um objeto estará, é preciso fazer o caminho inverso, ou seja, <strong>integrar</strong>: somar a aceleração ao longo do tempo para obter a velocidade, e somar a velocidade para obter a posição. Como o jogo não tem tempo para resolver essa integral de forma exata a cada quadro, o método de Euler aproxima o resultado com um passo de tempo <code>Δt</code>:</p>
+        <p class="post__formula" aria-label="v de t mais delta t igual a v de t mais a de t vezes delta t; r de t mais delta t igual a r de t mais v de t vezes delta t">v(t + Δt) = v(t) + a(t) · Δt<br>r(t + Δt) = r(t) + v(t) · Δt</p>
+        <p>Em outras palavras: a cada quadro, a velocidade ganha "um pedacinho" da aceleração e a posição ganha "um pedacinho" da velocidade. Somando esses pedacinhos milhares de vezes, o jogo reconstrói o movimento contínuo.</p>
+
+        <h2>Onde entra a Engenharia de Software</h2>
+        <p>A parte que mais gostei é a que mostra que a Matemática não fica só na fórmula: ela vira <strong>decisão de arquitetura</strong>. Esses cálculos ficam dentro do <strong>game loop</strong>, o ciclo que se repete o tempo todo no jogo: lê os comandos do jogador, aplica as regras, atualiza a física e desenha a tela. Cada objeto guarda sua posição, velocidade e aceleração, e o código atualiza tudo a cada volta do ciclo.</p>
+        <p>O estudo de caso do trabalho resume isso em duas linhas, que dá para levar quase direto para o código:</p>
+        <p class="post__formula" aria-label="v novo igual a v atual mais a vezes delta t; p novo igual a p atual mais v vezes delta t">v<sub>novo</sub> = v<sub>atual</sub> + a · Δt<br>p<sub>novo</sub> = p<sub>atual</sub> + v · Δt</p>
+        <p>O texto também lembra que essa ideia vai além dos jogos: aparece em robótica, simuladores de veículos, treinamento profissional e na indústria.</p>
+
+        <h2>Precisão ou desempenho?</h2>
+        <p>O tema que costura o trabalho inteiro é um dilema clássico de engenharia. Um <code>Δt</code> menor deixa a simulação mais fiel, mas exige mais cálculos por segundo. Métodos mais precisos, como os de <strong>Runge-Kutta</strong>, também custam mais processamento.</p>
+        <p>A conclusão do grupo é pragmática: em jogos, o que importa é o <strong>realismo percebido</strong>, não a exatidão matemática absoluta. Por isso o método de Euler, mesmo acumulando erro em simulações longas, continua sendo a escolha da maioria dos motores de física: é simples, barato e "bom o suficiente" para rodar em tempo real.</p>
+
+        <h2>Minha avaliação</h2>
+        <p>O ponto forte do trabalho é tornar <strong>concreto</strong> um conteúdo que muita gente vê como abstrato. Depois de ler, fica claro que a integral é exatamente o que move um personagem na tela. A discussão sobre o equilíbrio entre precisão e desempenho também é madura: mostra que engenharia é fazer escolhas conscientes, não só aplicar a fórmula mais sofisticada.</p>
+        <p>Um detalhe técnico que vale destacar: no estudo de caso, a velocidade é atualizada <strong>antes</strong> e a posição já usa a velocidade nova. Isso corresponde ao <strong>Euler semi-implícito</strong>, que o texto cita de passagem e que é justamente a variação mais estável e mais usada em jogos. Deixar essa diferença explícita, comparando com o Euler da fundamentação, que usa a velocidade antiga, valorizaria ainda mais o estudo.</p>
+        <p>Como próximo passo, uma pequena simulação em código, por exemplo uma bola caindo, com uma tabela comparando o erro para diferentes valores de <code>Δt</code> e entre Euler e Runge-Kutta, transformaria a discussão em resultado medido.</p>
+        <p>Para quem estuda Engenharia de Software e se pergunta onde vai usar Cálculo II, o recado do trabalho é direto: <strong>toda vez que algo se move num jogo, tem uma integral sendo resolvida, um quadro de cada vez.</strong></p>
+
+        <h2>Referências</h2>
+        <ul class="post__referencias">
+          <li>ABRÃO FILHO, Aziz. Física em jogos digitais: modelagem, simulação computacional e potencial educacional no ensino de ciências. <em>Brazilian Journal of Animal and Environmental Research</em>, v. 9, n. 2, 2026. DOI: 10.34188/bjaerv9n2-027.</li>
+          <li>BRASIL, R. M. L. R. F.; BALTHAZAR, J. M.; GÓIS, W. <em>Métodos Numéricos e Computacionais na Prática de Engenharias e Ciências</em>. Editora Blucher.</li>
+          <li>RUGGIERO, M. A. G.; LOPES, V. L. R. <em>Cálculo Numérico: Aspectos Teóricos e Computacionais</em>. 2. ed. São Paulo: Makron Books, 1996.</li>
+        </ul>
+
+        <a href="../blog.html" class="btn btn--primary post__fim">← Voltar ao blog</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><span id="footer-nome"></span> © <span id="ano-atual"></span></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
